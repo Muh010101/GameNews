@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameNews</title>
+<style>
+:root {
+    --bg-black: #000000;
+    --green-neon: #00ff88;
+    --text-white: #ffffff;
+    --card-dark: #0d0d0d;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg-black);
+    color: var(--text-white);
+}
+
+header {
+    background: #050505;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 3px solid var(--green-neon);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+    color: var(--green-neon);
+    text-shadow: 0 0 8px #00ff8860;
+}
+
+nav {
+    background: #0a0a0a;
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #00ff8820;
+}
+
+nav a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--green-neon);
+    text-shadow: 0 0 6px #00ff88;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 0;
+}
+
+.news-card {
+    background: var(--card-dark);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+    border-left: 5px solid var(--green-neon);
+    box-shadow: 0 0 12px #00ff8820;
+    transition: 0.3s;
+}
+
+.news-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 15px #00ff8840;
+}
+
+.news-card h2 {
+    color: var(--green-neon);
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px #00ff8850;
+}
+
+.news-card img.news-image {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+footer {
+    background: #050505;
+    padding: 20px;
+    text-align: center;
+    margin-top: 40px;
+    border-top: 3px solid var(--green-neon);
+}
+
+@media(max-width:600px){
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>GameNews</h1>
+    <p>The latest weekly news from the world of gaming</p>
+</header>
+
+<nav>
+    <a href="#minecraft">Minecraft</a>
+    <a href="#csgo">Counter Strike</a>
+    <a href="#valorant">Valorant</a>
+    <a href="#roblox">Roblox</a>
+    <a href="#fortnite">Fortnite</a>
+    <a href="#apex">Apex Legends</a>
+    <a href="#amongus">Among Us</a>
+</nav>
+
+<div class="container">
+    <!-- Notícias serão carregadas automaticamente -->
+</div>
+
+<footer>
+    <p>© 2025 GameNews – All rights reserved</p>
+</footer>
+
+<script>
+// JSON interno com notícias
+const newsData = {
+  "minecraft": [
+    {"title":"New Biomes Added","image":"https://via.placeholder.com/800x400?text=Minecraft+Biome","text":"Mojang introduces new biomes and mobs in the latest weekly update."},
+    {"title":"Cave Update Improvements","image":"https://via.placeholder.com/800x400?text=Minecraft+Caves","text":"The cave system has been revamped for a more immersive experience."},
+    {"title":"New Crafting Recipes","image":"https://via.placeholder.com/800x400?text=Minecraft+Crafting","text":"Discover new crafting recipes and unique items introduced this week."}
+  ],
+  "csgo": [
+    {"title":"Competitive Season Update","image":"https://via.placeholder.com/800x400?text=CSGO+Season","text":"Weapon balancing and map changes are live for the new competitive season."},
+    {"title":"New Skins Released","image":"https://via.placeholder.com/800x400?text=CSGO+Skins","text":"Check out the new skins available in the CS:GO store this week."},
+    {"title":"Map Changes","image":"https://via.placeholder.com/800x400?text=CSGO+Map","text":"Several maps received improvements and bug fixes this week."}
+  ],
+  "valorant": [
+    {"title":"New Agent Revealed","image":"https://via.placeholder.com/800x400?text=Valorant+Agent","text":"The new duelist brings mechanics that may change the current meta."},
+    {"title":"Map Rotation Updated","image":"https://via.placeholder.com/800x400?text=Valorant+Map","text":"A few maps have been rotated out and new ones introduced."},
+    {"title":"Weapon Balance Patch","image":"https://via.placeholder.com/800x400?text=Valorant+Weapons","text":"Weapons have been balanced to improve competitive play."}
+  ],
+  "roblox": [
+    {"title":"Weekly Event","image":"https://via.placeholder.com/800x400?text=Roblox+Event","text":"Global event with exclusive items and new experiences for players."},
+    {"title":"New Games Featured","image":"https://via.placeholder.com/800x400?text=Roblox+Games","text":"Explore the top new games featured this week."},
+    {"title":"Avatar Items Update","image":"https://via.placeholder.com/800x400?text=Roblox+Avatars","text":"New avatar items and skins have been released."}
+  ],
+  "fortnite": [
+    {"title":"New Season Launched","image":"https://via.placeholder.com/800x400?text=Fortnite+Season","text":"The latest Fortnite season introduces new skins, weapons, and map changes."},
+    {"title":"Weekly Challenges","image":"https://via.placeholder.com/800x400?text=Fortnite+Challenges","text":"Complete the weekly challenges to unlock exclusive rewards."},
+    {"title":"Item Shop Update","image":"https://via.placeholder.com/800x400?text=Fortnite+Items","text":"Check out the newest items and skins available in the shop."}
+  ],
+  "apex": [
+    {"title":"New Legend Released","image":"https://via.placeholder.com/800x400?text=Apex+Legend","text":"A new legend enters the arena with unique abilities and gameplay mechanics."},
+    {"title":"Balance Patch","image":"https://via.placeholder.com/800x400?text=Apex+Patch","text":"Several weapons and legends have been balanced for competitive play."},
+    {"title":"Limited Event","image":"https://via.placeholder.com/800x400?text=Apex+Event","text":"A limited-time event is live with special rewards for players."}
+  ],
+  "amongus": [
+    {"title":"New Tasks Added","image":"https://via.placeholder.com/800x400?text=Among+Us+Tasks","text":"New tasks and challenges make the game more exciting."},
+    {"title":"Map Expansion","image":"https://via.placeholder.com/800x400?text=Among+Us+Map","text":"Explore new areas in the latest map expansion."},
+    {"title":"Skins & Customization","image":"https://via.placeholder.com/800x400?text=Among+Us+Skins","text":"New skins and customization options are now available."}
+  ]
+};
+
+// Função para carregar notícias
+const container = document.querySelector('.container');
+for(const game in newsData){
+  newsData[game].forEach(news => {
+    const card = document.createElement('div');
+    card.className = 'news-card';
+    card.innerHTML = `
+      <h2>${news.title}</h2>
+      <img src="${news.image}" class="news-image" alt="${news.title}">
+      <p>${news.text}</p>
+    `;
+    container.appendChild(card);
+  });
+}
+</script>
+
+</body>
+</html>
